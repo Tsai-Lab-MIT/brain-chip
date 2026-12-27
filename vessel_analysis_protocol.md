@@ -15,7 +15,7 @@ This protocol describes the segmentation and quantitative analysis of vessels in
    - Ensure that **Area** and **Area Fraction** are selected.
 5. Check threshold settings by navigating to **Image > Adjust > Threshold**.
    - Ensure that **Dark background** is selected.
-6. Crop images to the same region-of-interest (ROI) size, if necessary.
+6. Crop images to the same region of interest (ROI) size, if necessary.
    - Draw a rectangular ROI using the rectangle selection tool.
    - Select **Image > Crop**.
 7. Install the BoneJ plugin if it is not already installed.
@@ -53,7 +53,7 @@ Train a classifier on representative images from your dataset, accounting for im
    - These files contain the extracted pixel-feature vectors, not the annotated ROIs.
 4. Repeat the annotation process for several representative images from the dataset, using identical class definitions, feature settings, and pre-processing.
 5. Combine the `.arff` training datasets into a single compatible `.arff` file, preserving the feature definitions, attribute order, and class labels. Load the combined file using **Load data**.
-6. Select **Train classifier** and then **Save classifier**. Use a versioned file name for the saved classifier (`.model`).
+6. Select **Train classifier** and then **Save classifier**. Use a versioned filename for the saved classifier (`.model`).
    - Note: training may require substantial memory.
 7. Evaluate the classifier on representative images not used for training before applying it to the full dataset.
 
