@@ -21,5 +21,6 @@ This repository contains protocols and Fiji macros for the morphological analysi
 - Trainable Weka Segmentation (2D and 3D)
 - BoneJ
 - 3D ImageJ Suite
+- ImageScience
 
 See Figure S8 for representative images of the vessel analysis workflow.
