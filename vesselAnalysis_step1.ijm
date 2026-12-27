@@ -30,6 +30,6 @@ function prepImageFile(input, output, file) {
 	run("Apply LUT");
   	
   	fileName = substring(file,0,lengthOf(file)-4);
-  	saveAs("Tiff" , output + File.separator + fileName + "_preSegmented_image.tif");
+  	saveAs("Tiff", output + File.separator + fileName + "_preSegmented_image.tif");
   	close("*");
 }

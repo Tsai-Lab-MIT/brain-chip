@@ -30,25 +30,25 @@ function processImages(input, output, file) {
 	run("Convert to Mask");
 	run("Despeckle");
 	run("Despeckle");
-	saveAs("Tiff" , output + File.separator + file + File.separator + "segmented_image.tif");
+	saveAs("Tiff", output + File.separator + file + File.separator + "segmented_image.tif");
 	
 	// measure area
 	run("Measure");
 	saveAs("Results", output + File.separator + file + File.separator + "area_measurements.csv");
 	close("Results");
 	
-	//boneJ particle analyser
+	// boneJ particle analyser
 	run("Particle Analyser", "surface_area enclosed_volume moments euler thickness ellipsoids min=0.000 max=Infinity surface_resampling=2 show_particle surface=Gradient split=0.000 volume_resampling=2");
 	saveAs("Results", output + File.separator + file + File.separator + "particle_measurements.csv");
 	selectImage("segmented_image_parts");
 	saveAs("Tiff", output + File.separator + file + File.separator + "particle_parts.tif");
 	close("Results");
 	
-	//get local thickness histogram
+	// get local thickness histogram
 	selectImage("segmented_image.tif");
 	run("Local Thickness (complete process)", "threshold=128");
 	
-	//calculate histogram and make a results table
+	// calculate histogram and make a results table
 	nBins = 256;
 	getHistogram(value, count, 256);
 	for (i=0; i<nBins; i++){
@@ -59,12 +59,12 @@ function processImages(input, output, file) {
 	saveAs("Results", output + File.separator + file + File.separator +  "Histogram of segmented_image_LocThk.csv");
 	close();
 	
-	//skeletonize
+	// skeletonize
 	selectImage("segmented_image.tif");
 	run("Skeletonize (2D/3D)");
-	saveAs("Tiff", output+ File.separator + file +File.separator  + "skeletonize.tif");
+	saveAs("Tiff", output + File.separator + file + File.separator + "skeletonize.tif");
 	
-	//analyze and save skeleton
+	// analyze and save skeleton
 	run("Analyze Skeleton (2D/3D)", "prune=none calculate show display");
 	
 	selectWindow("Branch information");
