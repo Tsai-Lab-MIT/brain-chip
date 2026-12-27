@@ -39,6 +39,7 @@ function processImages(input, output, file) {
 	
 	// boneJ particle analyser
 	run("Particle Analyser", "surface_area enclosed_volume moments euler thickness ellipsoids min=0.000 max=Infinity surface_resampling=2 show_particle surface=Gradient split=0.000 volume_resampling=2");
+	if (isOpen("BoneJ results")) Table.rename("BoneJ results", "Results");
 	saveAs("Results", output + File.separator + file + File.separator + "particle_measurements.csv");
 	selectImage("segmented_image_parts");
 	saveAs("Tiff", output + File.separator + file + File.separator + "particle_parts.tif");
